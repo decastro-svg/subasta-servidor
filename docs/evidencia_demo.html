@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Evidencia 1 — Demo 5 Postores</title>
+<style>
+  body { background: #0c0c0c; color: #cccccc; font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 14px; padding: 16px; line-height: 1.5; margin: 0; }
+  .title-bar { background: #1e1e1e; padding: 8px 16px; margin: -16px -16px 12px -16px; border-bottom: 1px solid #333; display: flex; align-items: center; gap: 8px; }
+  .title-bar .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+  .title-bar span { color: #999; font-size: 13px; margin-left: 8px; }
+  .prompt { color: #6a9955; }
+  .cmd { color: #569cd6; }
+  .sep { color: #666; }
+  .ok { color: #4ec9b0; }
+  .err { color: #f44747; }
+  .warn { color: #dcdcaa; }
+  .sold { color: #ffd700; font-weight: bold; }
+  .header { color: #ce9178; font-weight: bold; font-size: 15px; }
+  .info { color: #9cdcfe; }
+  .muted { color: #666; }
+  pre { margin: 0; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="title-bar">
+  <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+  <span>PowerShell — python tests/demo.py — subasta-servidor</span>
+</div>
+<pre>
+<span class="prompt">PS C:\Users\Estudio\Desktop\subasta-servidor&gt;</span> <span class="cmd">python tests/demo.py</span>
+
+<span class="sep">=================================================================</span>
+<span class="header">  SUBASTA EN VIVO — Reloj Vintage Omega Seamaster 1965</span>
+<span class="header">  Servidor TCP Concurrente con asyncio (IS294, Proyecto Final 2)</span>
+<span class="sep">=================================================================</span>
+
+<span class="info">[1] Arrancando servidor (puerto 9002 — subasta de 10 s)...</span>
+    Servidor dice: escuchando en 127.0.0.1:9002 (lock=si)
+
+<span class="info">[2] Conectando 5 postores...</span>
+    + ana conectado y en la sala 'reloj'
+    + carlos conectado y en la sala 'reloj'
+    + diego conectado y en la sala 'reloj'
+    + elena conectado y en la sala 'reloj'
+    + felipe conectado y en la sala 'reloj'
+
+<span class="info">[3] Ronda 1 de pujas...</span>
+       [ana] recibe aviso: NEWBID 500 ana
+  [ana     ] BID 500              → <span class="ok">OK</span>
+       [carlos] recibe aviso: NEWBID 500 ana
+  [carlos  ] BID 300              → <span class="err">ERR too_low 500</span>
+       [diego] recibe aviso: NEWBID 500 ana
+       [diego] recibe aviso: NEWBID 800 diego
+  [diego   ] BID 800              → <span class="ok">OK</span>
+       [elena] recibe aviso: NEWBID 500 ana
+       [elena] recibe aviso: NEWBID 800 diego
+  [elena   ] BID 600              → <span class="err">ERR too_low 800</span>
+       [felipe] recibe aviso: NEWBID 500 ana
+       [felipe] recibe aviso: NEWBID 800 diego
+       [felipe] recibe aviso: NEWBID 1200 felipe
+  [felipe  ] BID 1200             → <span class="ok">OK</span>
+
+    Estado actual:
+       [ana] recibe aviso: NEWBID 800 diego
+       [ana] recibe aviso: NEWBID 1200 felipe
+  [ana     ] HIGHEST              → <span class="warn">HIGHEST 1200 felipe</span>
+
+<span class="info">[4] Ronda 2 — contraataque...</span>
+       [ana] recibe aviso: NEWBID 1500 ana
+  [ana     ] BID 1500             → <span class="ok">OK</span>
+       [diego] recibe aviso: NEWBID 1200 felipe
+       [diego] recibe aviso: NEWBID 1500 ana
+       [diego] recibe aviso: NEWBID 2000 diego
+  [diego   ] BID 2000             → <span class="ok">OK</span>
+       [carlos] recibe aviso: NEWBID 800 diego
+       [carlos] recibe aviso: NEWBID 1200 felipe
+       [carlos] recibe aviso: NEWBID 1500 ana
+       [carlos] recibe aviso: NEWBID 2000 diego
+  [carlos  ] BID 1800             → <span class="err">ERR too_low 2000</span>
+       [elena] recibe aviso: NEWBID 1200 felipe
+       [elena] recibe aviso: NEWBID 1500 ana
+       [elena] recibe aviso: NEWBID 2000 diego
+       [elena] recibe aviso: NEWBID 2500 elena
+  [elena   ] BID 2500             → <span class="ok">OK</span>
+       [felipe] recibe aviso: NEWBID 1500 ana
+       [felipe] recibe aviso: NEWBID 2000 diego
+       [felipe] recibe aviso: NEWBID 2500 elena
+  [felipe  ] BID 2200             → <span class="err">ERR too_low 2500</span>
+
+    Estado actual:
+       [diego] recibe aviso: NEWBID 2500 elena
+  [diego   ] HIGHEST              → <span class="warn">HIGHEST 2500 elena</span>
+
+<span class="info">[5] Ronda final...</span>
+       [carlos] recibe aviso: NEWBID 2500 elena
+       [carlos] recibe aviso: NEWBID 3000 carlos
+  [carlos  ] BID 3000             → <span class="ok">OK</span>
+       [ana] recibe aviso: NEWBID 2000 diego
+       [ana] recibe aviso: NEWBID 2500 elena
+       [ana] recibe aviso: NEWBID 3000 carlos
+       [ana] recibe aviso: NEWBID 3500 ana
+  [ana     ] BID 3500             → <span class="ok">OK</span>
+       [diego] recibe aviso: NEWBID 3000 carlos
+       [diego] recibe aviso: NEWBID 3500 ana
+       [diego] recibe aviso: NEWBID 4000 diego
+  [diego   ] BID 4000             → <span class="ok">OK</span>
+
+    Estado final:
+       [elena] recibe aviso: NEWBID 3000 carlos
+       [elena] recibe aviso: NEWBID 3500 ana
+       [elena] recibe aviso: NEWBID 4000 diego
+  [elena   ] HIGHEST              → <span class="warn">HIGHEST 4000 diego</span>
+
+<span class="info">[6] Esperando cierre de subasta...</span>
+  [ana     ]    aviso: NEWBID 4000 diego
+  [carlos  ]    aviso: NEWBID 3500 ana
+  [carlos  ]    aviso: NEWBID 4000 diego
+  [felipe  ]    aviso: NEWBID 3000 carlos
+  [felipe  ]    aviso: NEWBID 3500 ana
+  [felipe  ]    aviso: NEWBID 4000 diego
+  [diego   ] <span class="sold">🏆 SOLD diego 4000</span>
+  [carlos  ] <span class="sold">🏆 SOLD diego 4000</span>
+  [elena   ] <span class="sold">🏆 SOLD diego 4000</span>
+  [ana     ] <span class="sold">🏆 SOLD diego 4000</span>
+  [felipe  ] <span class="sold">🏆 SOLD diego 4000</span>
+
+<span class="info">[7] Cerrando conexiones...</span>
+
+<span class="sep">=================================================================</span>
+<span class="header">  SUBASTA COMPLETADA — 5 postores, 3 rondas, 0 errores</span>
+<span class="header">  El servidor atendio a todos sin bloqueos.</span>
+<span class="sep">=================================================================</span>
+</pre>
+</body>
+</html>
