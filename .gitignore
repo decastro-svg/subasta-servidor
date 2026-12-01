@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .venv/
+docs/Informe_ProyectoFinal2*.pdf
+docs/*_spec.json
