@@ -6,14 +6,16 @@ HOST, PORT = "127.0.0.1", 9002
 
 
 class DemoClient:
-    def __init__(self, name):
+    def __init__(self, name: str):
         self.name = name
-        self.r = self.w = None
+        self.r: asyncio.StreamReader | None = None
+        self.w: asyncio.StreamWriter | None = None
 
     async def connect(self):
         self.r, self.w = await asyncio.open_connection(HOST, PORT)
 
-    async def cmd(self, line, silent=False):
+    async def cmd(self, line: str, silent: bool = False) -> str:
+        assert self.r is not None and self.w is not None, "call connect() first"
         self.w.write((line + "\n").encode())
         await self.w.drain()
         resp = []
@@ -35,7 +37,8 @@ class DemoClient:
             print(f"  [{self.name:8s}] {line:20s} → {last}")
         return last
 
-    async def wait_sold(self):
+    async def wait_sold(self) -> str:
+        assert self.r is not None, "call connect() first"
         while True:
             msg = (await asyncio.wait_for(self.r.readline(), 25)).decode().strip()
             if msg.startswith("SOLD"):
@@ -45,7 +48,8 @@ class DemoClient:
                 print(f"  [{self.name:8s}]    aviso: {msg}")
 
     async def close(self):
-        self.w.close()
+        if self.w:
+            self.w.close()
 
 
 async def demo():
