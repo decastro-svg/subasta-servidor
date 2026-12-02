@@ -14,7 +14,7 @@ import sys
 import os
 import time
 
-PORT = 9080
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 9080
 
 # Colores ANSI
 R = "\033[0m"    # reset
